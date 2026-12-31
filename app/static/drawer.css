@@ -1,0 +1,228 @@
+/* The menu takes its own grid column and resizes the content when opened. */
+.shell {
+  transition: grid-template-columns .24s ease;
+}
+
+.shell:not(.admin-mode) {
+  grid-template-columns: 76px minmax(0, 1fr) 290px;
+}
+
+.shell:not(.admin-mode).drawer-open {
+  grid-template-columns: 280px minmax(0, 1fr) 290px;
+}
+
+.shell.admin-mode {
+  grid-template-columns: 76px minmax(0, 1fr);
+}
+
+.shell.admin-mode.drawer-open {
+  grid-template-columns: 280px minmax(0, 1fr);
+}
+
+.shell .sidebar {
+  grid-column: 1;
+  grid-row: 1;
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 30px 12px 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  overflow: hidden !important;
+  border-right: 1px solid #ececf0;
+  background: #fff;
+}
+
+.shell.drawer-open .sidebar {
+  padding: 30px 24px 26px;
+  overflow-y: auto !important;
+  visibility: visible;
+  pointer-events: auto;
+  border-right: 1px solid #ececf0;
+}
+
+.shell .content {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+}
+
+.shell .rightbar {
+  grid-column: 3;
+  grid-row: 1;
+  min-width: 0;
+}
+
+.shell .sidebar .identity {
+  display: flex;
+}
+
+.shell .sidebar nav {
+  display: grid;
+  gap: 9px;
+  margin-left: 0;
+}
+
+.shell .sidebar .nav-link {
+  height: 47px;
+  padding: 0 15px;
+  font-size: 14px;
+}
+
+.shell .sidebar .logout-button {
+  margin-top: auto;
+  margin-left: 0;
+  font-size: 13px;
+}
+
+.shell:not(.drawer-open) .sidebar-head { justify-content: center; }
+.shell:not(.drawer-open) .sidebar-head .brand,
+.shell:not(.drawer-open) .sidebar .identity,
+.shell:not(.drawer-open) .sidebar .logout-button { display: none; }
+.shell:not(.drawer-open) .sidebar .nav-link {
+  width: 50px;
+  padding: 0;
+  justify-content: center;
+  font-size: 0;
+  overflow: hidden;
+}
+.shell:not(.drawer-open) .sidebar .nav-link svg { flex: none; width: 21px; height: 21px; }
+
+.sidebar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 48px;
+}
+
+.sidebar-head .brand {
+  margin: 0;
+}
+
+.drawer-close,
+.menu-toggle {
+  display: grid;
+  place-items: center;
+  flex: none;
+  border: 1px solid #24242a;
+  border-radius: 10px;
+  background: #fff;
+  color: #15151b;
+}
+
+.drawer-close {
+  width: 34px;
+  height: 34px;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.menu-toggle {
+  width: 43px;
+  height: 43px;
+  padding: 9px;
+}
+
+.menu-toggle svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.drawer-close:hover,
+.menu-toggle:hover,
+.drawer-close:focus-visible,
+.menu-toggle:focus-visible {
+  background: #f4f4f6;
+}
+
+.topbar-main {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.topbar-main > div {
+  min-width: 0;
+}
+
+.topbar {
+  gap: 12px;
+}
+
+@media (max-width: 1100px) and (min-width: 801px) {
+  .shell:not(.admin-mode) {
+    grid-template-columns: 76px minmax(0, 1fr) 235px;
+  }
+
+  .shell:not(.admin-mode).drawer-open {
+    grid-template-columns: 240px minmax(0, 1fr) 235px;
+  }
+
+  .shell.admin-mode.drawer-open {
+    grid-template-columns: 240px minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 800px) {
+  .shell,
+  .shell.admin-mode,
+  .shell:not(.admin-mode) {
+    display: grid;
+    width: 100%;
+    max-width: none;
+    grid-template-columns: 76px minmax(0, 1fr);
+    overflow: hidden;
+  }
+
+  .shell.drawer-open,
+  .shell.admin-mode.drawer-open,
+  .shell:not(.admin-mode).drawer-open {
+    width: calc(100% + min(280px, 82vw) - 76px);
+    grid-template-columns: min(280px, 82vw) minmax(0, 1fr);
+  }
+
+  .shell .sidebar {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    height: 100dvh;
+  }
+
+  .shell.drawer-open .sidebar {
+    padding: 24px 20px;
+    border-bottom: 0;
+  }
+
+  .shell .content {
+    grid-column: 2;
+    grid-row: 1;
+    width: 100vw;
+  }
+
+  .shell .rightbar {
+    grid-column: 2;
+    grid-row: 2;
+    width: 100vw;
+  }
+
+  body.drawer-visible {
+    overflow: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shell {
+    transition: none;
+  }
+}
+
+.drawer-close svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+
